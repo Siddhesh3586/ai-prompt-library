@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Prompt Library — Copy-ready AI prompts that actually work</title>
+<meta name="description" content="A curated, searchable library of copy-ready AI prompts for coding, writing, marketing, study and business. Fill in the blanks, copy, and paste into any AI chat. Your favourites and custom prompts stay in your browser.">
+<meta name="theme-color" content="#f4eee1">
+<meta property="og:title" content="Prompt Library — Copy-ready AI prompts">
+<meta property="og:description" content="Search, fill in the blanks, copy. Curated prompts for coding, writing, marketing, study and more.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241a12'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8b44a' font-family='Georgia,serif' font-weight='bold'%3E%E2%9D%9D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">❝</div>
+    <div><strong>Prompt Library</strong><small>Copy-ready prompts, no fluff</small></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="randomBtn" aria-label="Open a random prompt" title="Surprise me">🎲</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <p class="eyebrow">The card catalogue for AI chats</p>
+    <h1>Stop staring at<br>a blank <em>chat box.</em></h1>
+    <p class="hero-note">Pick a prompt, fill in the <span class="blank">[blanks]</span>, copy it into ChatGPT, Claude or Gemini — and get a sharper answer first try.</p>
+    <div class="hero-stats" aria-label="Library statistics">
+      <div><strong id="statTotal">0</strong><span>prompts</span></div>
+      <div><strong id="statCats">0</strong><span>categories</span></div>
+      <div><strong id="statFavs">0</strong><span>favourites</span></div>
+      <div><strong id="statCopies">0</strong><span>times copied</span></div>
+    </div>
+    <label class="search-box">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Search prompts, tags, categories…  ( press / )" autocomplete="off" aria-label="Search prompts">
+      <button id="clearSearch" class="clear-search" aria-label="Clear search" hidden>×</button>
+    </label>
+  </section>
+
+  <section class="toolbar reveal" aria-label="Filter prompts">
+    <div class="chips" id="catChips" role="tablist" aria-label="Categories"></div>
+    <div class="toolbar-row">
+      <button class="toggle-pill" id="favToggle" aria-pressed="false">★ Favourites only</button>
+      <label class="sort-label">Sort
+        <select id="sortSelect" aria-label="Sort prompts">
+          <option value="popular">Most copied</option>
+          <option value="az">A – Z</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </label>
+    </div>
+    <p class="result-count" id="resultCount" role="status"></p>
+  </section>
+
+  <section class="grid reveal" id="promptGrid" aria-live="polite"></section>
+  <div class="empty reveal" id="emptyState" hidden>
+    <div class="empty-mark" aria-hidden="true">❝</div>
+    <h2>Nothing on this shelf</h2>
+    <p id="emptyText">No prompts match that search. Try a shorter word, or clear the filters.</p>
+    <button class="ghost-btn" id="resetFilters">Clear search &amp; filters</button>
+  </div>
+
+  <section class="card reveal" id="addCard">
+    <div class="card-head">
+      <h2 id="formTitle">Add your own prompt</h2>
+      <span class="muted">Saved only in this browser</span>
+    </div>
+    <p class="muted">Use square brackets for fill-in parts, like <code>[your topic]</code> — they become input fields when you open the prompt.</p>
+    <form id="promptForm">
+      <label>Title
+        <input id="fTitle" type="text" maxlength="70" placeholder="e.g. Explain it like I'm five" required autocomplete="off">
+      </label>
+      <div class="form-row">
+        <label>Category
+          <select id="fCategory"></select>
+        </label>
+        <label>Tags <span class="hint">(comma separated)</span>
+          <input id="fTags" type="text" maxlength="80" placeholder="learning, simple" autocomplete="off">
+        </label>
+      </div>
+      <label>The prompt
+        <textarea id="fBody" rows="4" maxlength="2000" placeholder="Explain [topic] in simple words, with one real-life example…" required></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="primary" type="submit" id="formSubmit">Add to library</button>
+        <button class="ghost-btn" type="button" id="formCancel" hidden>Cancel edit</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card reveal">
+    <div class="card-head"><h2>Your shelf</h2><span class="muted">Backup &amp; restore</span></div>
+    <p class="muted">Export your custom prompts and favourites as a JSON file, or import a backup on another device. Nothing leaves your browser unless you download it.</p>
+    <div class="form-actions">
+      <button class="ghost-btn" id="exportBtn" type="button">⬇ Export JSON</button>
+      <label class="ghost-btn file-label">⬆ Import JSON
+        <input id="importInput" type="file" accept="application/json,.json" hidden>
+      </label>
+    </div>
+  </section>
+
+  <footer>Built by <a href="https://siddhesh3586.github.io/" target="_blank" rel="noopener">Siddhesh</a> · Works with any AI chat · Data saved only in your browser</footer>
+</main>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-close" id="sheetClose" aria-label="Close">×</button>
+    <p class="sheet-cat" id="sheetCat"></p>
+    <h2 id="sheetTitle"></h2>
+    <div class="sheet-tags" id="sheetTags"></div>
+    <div id="sheetVars"></div>
+    <p class="field-label">Preview — this is what gets copied</p>
+    <pre class="preview" id="sheetPreview"></pre>
+    <div class="sheet-actions">
+      <button class="primary" id="sheetCopy">Copy prompt</button>
+      <button class="ghost-btn" id="sheetFav" aria-pressed="false">☆ Favourite</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
